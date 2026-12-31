@@ -1,4 +1,3 @@
-imp
 import React from 'react';
 import {
   AbsoluteFill,
