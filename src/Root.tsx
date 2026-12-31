@@ -7,7 +7,7 @@ export const RemotionRoot: React.FC = () => {
     <Composition
       id="MyShort"
       component={ShortScene}
-      durationInFrames={150} // 5 seconds at 30fps (change as needed)
+      durationInFrames={900} // 5 seconds at 30fps (change as needed)
       fps={30}
       width={1080}
       height={1920}
