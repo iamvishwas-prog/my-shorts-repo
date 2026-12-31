@@ -1,1 +1,56 @@
+name: Render 2D Short (MP4)
+
+on:
+  workflow_dispatch: # Lets you tap "Run workflow" manually from your tablet
+    inputs:
+      composition_id:
+        description: 'Composition ID from src/Root.tsx'
+        required: true
+        default: 'MyShort'
+      output_name:
+        description: 'Output filename (without .mp4)'
+        required: true
+        default: 'short'
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'public/**'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render 1080x1920 MP4
+        run: |
+          mkdir -p out
+          COMP_ID="${{ inputs.composition_id || 'MyShort' }}"
+          OUT_NAME="${{ inputs.output_name || 'short' }}"
+          npx remotion render src/index.ts "$COMP_ID" "out/${OUT_NAME}.mp4" \
+            --codec=h264 \
+            --pixel-format=yuv420p \
+            --concurrency=2
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short-mp4
+          path: out/*.mp4
+          retention-days: 7
 
