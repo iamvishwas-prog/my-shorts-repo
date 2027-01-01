@@ -1,3 +1,5 @@
+import { ShortScene } from './ShortScene';
+
 import React from 'react';
 import { Composition } from 'remotion';
 import { ShortScene } from './ShortScene';
@@ -5,13 +7,12 @@ import { ShortScene } from './ShortScene';
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
-      id="MyShort"
+      id="ShortScene"
       component={ShortScene}
-      durationInFrames={1400} // 5 seconds at 30fps (change as needed)
+      durationInFrames={1440}
       fps={30}
       width={1080}
       height={1920}
     />
   );
 };
-
