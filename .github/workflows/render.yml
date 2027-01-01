@@ -40,7 +40,7 @@ jobs:
       - name: Render 1080x1920 MP4
         run: |
           mkdir -p out
-          COMP_ID="${{ inputs.composition_id || 'MyShort' }}"
+          COMP_ID="${{ inputs.composition_id || 'ShortScene' }}"
           OUT_NAME="${{ inputs.output_name || 'short' }}"
           npx remotion render src/index.ts "$COMP_ID" "out/${OUT_NAME}.mp4" \
             --codec=h264 \
